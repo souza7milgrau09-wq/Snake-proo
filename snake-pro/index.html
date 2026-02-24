@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <title>Snake Pro</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>🐍 Snake Pro 🐍</h1>
+      <div class="scoreboard">
+        <div class="scorebox">Pontos: <strong id="score">0</strong></div>
+        <div class="scorebox">Recorde: <strong id="highScore">0</strong></div>
+      </div>
+    </header>
+
+    <main>
+      <canvas id="game" width="400" height="400" tabindex="0"></canvas>
+
+      <div class="controls-row">
+        <button id="restart" class="btn">Reiniciar</button>
+        <button id="pause" class="btn">Pausar</button>
+      </div>
+
+      <!-- controles de toque (mobile) -->
+      <div class="touch-controls" aria-hidden="true">
+        <div class="touch-row">
+          <button data-dir="up" class="touch-btn">▲</button>
+        </div>
+        <div class="touch-row">
+          <button data-dir="left" class="touch-btn">◀</button>
+          <button data-dir="down" class="touch-btn">▼</button>
+          <button data-dir="right" class="touch-btn">▶</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Overlay Game Over -->
+  <div id="overlay" class="overlay" role="dialog" aria-hidden="true">
+    <div class="panel">
+      <h2>Game Over</h2>
+      <p>Sua pontuação: <strong id="finalScore">0</strong></p>
+      <div style="display:flex; gap:8px; justify-content:center; margin-top:12px;">
+        <button id="overlayRestart" class="btn">Jogar de novo</button>
+        <button id="overlayClose" class="btn">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Load order: storage -> ui -> game -->
+  <script src="js/storage.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/game.js"></script>
+
+  <footer class="copyright">
+  © 2026 SouzaDev. Todos os direitos reservados.
+</footer>
+</body>
+</html>
